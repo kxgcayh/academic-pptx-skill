@@ -1,19 +1,28 @@
 ---
 name: academic-pptx
-description: "Use this skill whenever the user wants to create or improve a presentation for an academic context — conference papers, seminar talks, thesis defenses, grant briefings, lab meetings, invited lectures, or any presentation where the audience will evaluate reasoning and evidence. Triggers include: 'conference talk', 'seminar slides', 'thesis defense', 'research presentation', 'academic deck', 'academic presentation'. Also triggers when the user asks to 'make slides' in combination with academic content (e.g., 'make slides for my paper on X', 'create a presentation for my dissertation defense', 'build a deck for my grant proposal'). This skill governs CONTENT and STRUCTURE decisions. For the technical work of creating or editing the .pptx file itself, also read the pptx SKILL.md."
-license: Proprietary. LICENSE.txt has complete terms
+description: "Use this skill whenever the user wants to create or improve a presentation for an academic context — conference papers, seminar talks, thesis defenses, grant briefings, lab meetings, invited lectures, or any presentation where the audience will evaluate reasoning and evidence. Triggers include: 'conference talk', 'seminar slides', 'thesis defense', 'research presentation', 'academic deck', 'academic presentation'. Also triggers when the user asks to 'make slides' in combination with academic content (e.g., 'make slides for my paper on X', 'create a presentation for my dissertation defense', 'build a deck for my grant proposal'). This skill governs CONTENT and STRUCTURE decisions. It works with any .pptx tool; use the one the project or user specifies to create or edit the file."
+license: MIT
 ---
 
 # Academic Presentations Skill
 
 ## How This Skill Works
 
-This skill has two layers:
+This skill decides what goes on the slides and how they are structured. It does not depend on a particular agent or .pptx tool.
 
-1. **This file** — governs content, argument structure, and design standards for academic presentations. Read it fully before planning any slides.
-2. **PPTX skill** — governs the technical implementation (creating, editing, and QA-ing the .pptx file). Read it too.
+1. Read this file fully before planning any slides, then the guides below as needed.
+2. To create or edit the file, use the .pptx tool the project or user specifies, and follow that tool's own instructions. If none is specified, use one already available. Ask before installing anything.
 
-**Always read both before writing any code or creating any files.**
+### Which rules win
+
+When instructions conflict, follow this order:
+
+1. The user's request and the assignment, venue or institution requirements (slide limit, required sections, language, file name)
+2. The project's own instructions
+3. The supplied template or existing deck: keep its master, layouts, fonts and colors
+4. The defaults in this skill
+
+When editing an existing deck, change only what was asked. Suggest other improvements instead of applying them.
 
 ---
 
@@ -23,8 +32,7 @@ This skill has two layers:
 |------|-------|
 | Content planning, argument structure, slide-by-slide rules | [content_guidelines.md](content_guidelines.md) |
 | Per-slide-type patterns (title, methods, results, etc.) | [slide_patterns.md](slide_patterns.md) |
-| Technical creation from scratch | PPTX skill → `pptxgenjs.md` |
-| Technical editing of an existing file | PPTX skill → `editing.md` |
+| Sample code, only if building with PptxGenJS | [pptxgenjs_examples.md](pptxgenjs_examples.md) |
 
 ---
 
@@ -44,7 +52,7 @@ Follow [content_guidelines.md](content_guidelines.md) in full.
 
 Use for: public engagement talks, science communication to non-specialist audiences, funding pitches to lay panels, event keynotes.
 
-Follow the PPTX skill's design-forward guidelines. Argument structure still matters, but visual storytelling and emotional engagement take priority.
+Argument structure still matters, but visual storytelling and emotional engagement take priority. Larger images and a richer palette are fine here; the "Avoid" list in Step 3 does not apply.
 
 ### When in doubt
 
@@ -62,7 +70,7 @@ Use the ghost deck test during planning: read only the proposed action titles in
 
 ## Step 3: Apply Design Standards
 
-Academic presentations use **communication-first design**. These rules override the PPTX skill's design-forward defaults.
+Academic presentations use **communication-first design**. Use these defaults when there is no template or existing deck to follow. They replace any decorative styling your .pptx tool applies by default.
 
 ### Color
 
@@ -104,12 +112,15 @@ Single font face. Use size and weight for hierarchy — never multiple typefaces
 
 ## Step 4: Build and QA
 
-Follow the PPTX skill's QA procedure in full, including:
-- Content QA via `markitdown`
-- Visual QA via slide images (subagents if available)
-- Fix-and-verify loop until a full pass reveals no new issues
+Check the finished file, not just the code or commands that made it:
 
-**Additionally, run the academic-specific checks:**
+1. **Text:** extract the text from the saved .pptx. Check for missing content, typos, wrong order, and leftover placeholder or sample text.
+2. **Visual:** convert the deck to PDF or images and look at every slide. Check for overflowing or overlapping text, cut-off elements, missing pictures, uneven alignment and low contrast.
+3. **Fix and repeat:** fix what you find, render again, and recheck the affected slides until a full pass finds nothing new.
+
+If you cannot render or view the slides, say so and tell the user which checks were not done.
+
+**Then run the academic checks** (skip any that a higher-priority rule overrides, and say which):
 
 ```
 Academic QA checklist:
@@ -117,9 +128,9 @@ Academic QA checklist:
 □ Ghost deck test passes (action titles alone tell the full argument)
 □ One exhibit per results slide; each exhibit has a "so what" annotation
 □ Every borrowed figure or data point has an in-slide citation
-□ A References slide exists at the end
-□ Conclusions slide is the last non-appendix slide (not "Thank You" or a blank)
-□ Contact information and/or QR code/link on the final slide
+□ A References slide exists, after Conclusions and before any appendix
+□ Conclusions is the last slide presented (not "Thank You" or a blank)
+□ Contact information and/or QR code/link on the Conclusions slide
 □ Font sizes are readable from the back of a room (≥ 20 pt body text)
 □ No decorative elements that don't carry content
 □ Section dividers or breadcrumb bar present for decks > 15 slides
@@ -143,10 +154,13 @@ Academic QA checklist:
 
 ---
 
-## Dependencies
+## Tools
 
-Same as PPTX skill:
-- `pip install "markitdown[pptx]"` — text extraction
-- `npm install -g pptxgenjs` — creating from scratch
-- LibreOffice (`soffice`) — PDF conversion
-- Poppler (`pdftoppm`) — PDF to images
+No specific tool is required. You need a way to do each of these:
+
+| Need | Examples |
+|------|----------|
+| Create or edit .pptx | The project's own tool, PptxGenJS, python-pptx |
+| Extract text | `markitdown`, python-pptx |
+| Convert to PDF | LibreOffice (`soffice`), PowerPoint, Keynote |
+| Turn PDF pages into images | Poppler (`pdftoppm`) |

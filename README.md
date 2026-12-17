@@ -1,58 +1,75 @@
-# Academic Presentations Skill for Claude (plus basic PDF summary of general advice)
+# Academic Presentations Skill for AI Agents
 
-A Claude Skill for creating high-quality academic presentations: conference talks, seminar slides, thesis defenses, and grant briefings.  Also includes a PDF which summarizes the advice (does not require use of Claude). 
+A skill that helps AI coding agents plan and review academic presentations: conference talks, seminar slides, thesis defenses and grant briefings. It works with any agent that can read Markdown and with any `.pptx` tool.
+
+This is a fork of [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill), which was written for Claude. The presentation advice is the original author's. This fork removes the dependency on Anthropic's PPTX skill and separates the slide patterns from the PptxGenJS code.
+
+The repo also includes the original author's PDF summary of the advice, which is useful without an AI agent.
 
 ## What It Does
 
-This skill overrides Claude's default design-forward presentation style and replaces it with communication-first standards appropriate for academic and analytical contexts. When active, Claude will:
+- Writes every slide title as a **complete sentence stating the takeaway** ("action title"), not a topic label
+- Structures the deck as a **logical argument** (situation → complication → resolution)
+- Applies the **ghost deck test**: the action titles alone, read in sequence, should tell the full story
+- Places **one exhibit per results slide**, with the key finding marked on the chart
+- Applies **citation standards**: in-text citations on every borrowed figure, plus a References slide
+- Ends the talk on a **Conclusions slide** that stays on screen during Q&A
+- Uses a minimal design by default: white background, one sans-serif font, three colors at most
 
-- Write every slide title as a **complete sentence stating the takeaway** ("action title"), not a topic label
-- Structure the deck as a **logical argument** (situation → complication → resolution), not a collection of independent slides
-- Apply the **ghost deck test**: the action titles alone, read in sequence, should tell the full story
-- Place **one exhibit per results slide** and annotate the key finding directly on the chart
-- Apply **citation standards**: in-text citations on every borrowed figure, a References slide at the end
-- End on a **Conclusions slide** that stays on screen during Q&A — never on "Thank You" or a blank
-- Apply minimal, communication-first design: white backgrounds, single sans-serif font, three colours maximum, no decorative icons
+Assignment requirements, project instructions and supplied templates take priority over these defaults.
 
 ## Installation
 
-1. Download this repository as a zip file (click **Code → Download ZIP** above)
-2. In [claude.ai](https://claude.ai), go to **Customize → Skills**
-3. Upload the zip file
-4. Confirm the skill appears in your skills list and is toggled on
+Run these from the root of your project.
 
-> **Requirement:** Code execution and file creation must be enabled in **Settings → Capabilities**.
+**Agents that read `.agents/skills`:**
+
+```sh
+git submodule add https://github.com/kxgcayh/academic-pptx-skill.git .agents/skills/academic-pptx
+```
+
+**Claude Code:** run the command above, then link the skill:
+
+```sh
+mkdir -p .claude/skills
+ln -s ../../.agents/skills/academic-pptx .claude/skills/academic-pptx
+```
+
+**claude.ai:** download this repo as a ZIP and upload it on the Skills settings page.
+
+**Any other agent:** put the folder anywhere in the project and add this to the agent's instructions file, such as `AGENTS.md`, with your own path:
+
+```
+For academic presentations, read .agents/skills/academic-pptx/SKILL.md first.
+```
 
 ## Usage
 
-Just ask naturally:
+Ask naturally:
 
 - *"Make slides for my conference paper on X"*
 - *"Build a deck for my thesis defense"*
-- *"Create a seminar presentation about my research on Y"*
+- *"Review the structure of my seminar slides"*
 
-Claude will detect the academic context, load this skill automatically, and apply all guidelines before generating any slides. You do not need to give any special instructions.
+The skill covers content, structure and design. The agent also needs a tool that creates or edits `.pptx` files. If you prefer a specific one, name it in your request or project instructions.
 
-This skill works alongside Anthropic's built-in PPTX skill, which handles the technical file generation. This skill handles content, argument structure, and design standards.
+## Files
 
-## File Structure
-
-```
-academic-pptx-skill/
-├── SKILL.md                  # Entry point: routing logic and design standards
-├── content_guidelines.md     # Argument structure, action titles, citations, deck architecture
-├── slide_patterns.md         # Per-slide-type implementation patterns with PptxGenJS code
-└── README.md                 # This file
-```
+| File | Contents |
+|------|----------|
+| `SKILL.md` | Starting point: which rules win, planning steps, design defaults, checks |
+| `content_guidelines.md` | Argument structure, action titles, citations, deck order, timing |
+| `slide_patterns.md` | Purpose, content and layout of each slide type, for any tool |
+| `pptxgenjs_examples.md` | Optional sample code for PptxGenJS |
 
 ## Background
 
-The guidelines in this skill draw on:
+The guidelines draw on:
+
 - Barbara Minto's *Pyramid Principle* (structured argument, action titles)
 - Naegle (2021), "Ten simple rules for effective presentation slides," *PLOS Computational Biology*
-- Standard consulting and academic presentation practice (McKinsey, conference norms)
-- Community feedback on Claude's default presentation behaviour in professional contexts
+- Standard consulting and academic presentation practice
 
 ## License
 
-MIT — free to use, adapt, and share.
+MIT. See [LICENSE](LICENSE). Original work © 2026 Gabberflast.

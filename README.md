@@ -9,10 +9,10 @@ The repo also includes the original author's PDF summary of the advice, which is
 ## What It Does
 
 - Inspects the source, requirements and template **before planning**, and keeps every claim tied to the source
-- Writes every slide title as a **complete sentence stating the takeaway** ("action title"), not a topic label
-- Structures the deck as a **logical argument** (situation → complication → resolution)
+- Gives every argument slide a title that is a **complete sentence stating the takeaway** ("action title"), not a topic label
+- Structures the deck as a **logical argument** suited to the source and audience
 - Applies the **ghost deck test**: the action titles alone, read in sequence, should tell the full story
-- Places **one exhibit per results slide**, with the key finding marked on the chart
+- Presents **one finding per results slide**, with the key point marked on the exhibit, or stated in text when there is no usable figure or data
 - Applies **citation standards**: in-text citations on every borrowed figure, plus a References slide
 - Ends the talk on a **Conclusions slide** that stays on screen during Q&A
 - Uses a minimal design by default: white background, one sans-serif font, one main color and one accent
@@ -32,6 +32,8 @@ If the project already includes the submodule, fetch it instead:
 ```sh
 git submodule update --init .agents/skills/academic-pptx
 ```
+
+Without Git, download this repo as a ZIP and put its contents in `.agents/skills/academic-pptx/`, so that `SKILL.md` sits directly in that folder.
 
 Then check how your agent finds skills:
 
@@ -56,7 +58,7 @@ Ask naturally:
 - *"Build a deck for my thesis defense"*
 - *"Review the structure of my seminar slides"*
 
-The skill covers content, structure and design. The agent also needs a tool that creates or edits `.pptx` files. If you prefer a specific one, name it in your request or project instructions.
+The skill covers content, structure and design. To build a deck, the agent also needs a tool that creates `.pptx` files. To use a template or change an existing deck, that tool must be able to edit them and keep their layouts. If you prefer a specific one, name it in your request or project instructions.
 
 ## Files
 

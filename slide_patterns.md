@@ -1,6 +1,6 @@
 # Slide Patterns for Academic Presentations
 
-What each slide type is for, what goes on it and where. These patterns work with any .pptx tool. For PptxGenJS sample code, see [pptxgenjs_examples.md](pptxgenjs_examples.md).
+What each slide type is for, what goes on it and where. These patterns work with any .pptx tool. Use the ones that fit the source and the slide budget; most decks do not need all of them.
 
 Positions are in inches for a 16:9 slide of 10 × 5.625. Scale them for other sizes. If a template or existing deck is supplied, use its layouts and placeholders instead of these positions, fonts and colors.
 
@@ -27,13 +27,13 @@ Examples in quotes show the style only. Never copy their claims or numbers into 
 | Chart labels and annotations | 16 pt |
 | Citations and footnotes | 13 pt |
 
-Use one typeface throughout (default Arial) and keep at least 0.5" clear at every slide edge.
+Use one typeface throughout (default Arial) and keep at least 0.5" clear at the left and right edges and 0.2" at the top and bottom.
 
 **Standard content slide**, used by every type below unless it says otherwise:
 
 - Action title at the top left, full width, one or two lines (y 0.2–1.1)
-- Content area below it (y 1.15–5.0)
-- Citation line at the bottom left, muted (y 5.1–5.45)
+- Content area below it (y 1.15–4.95)
+- Citation line at the bottom left, muted (y 5.05–5.4)
 - White space between title and content, with no line under the title
 
 ---
@@ -64,7 +64,7 @@ Use one typeface throughout (default Arial) and keep at least 0.5" clear at ever
 
 ## 3. Research Question Slide
 
-**Purpose:** Give the audience the anchor they need to evaluate everything that follows. This slide must exist on its own.
+**Purpose:** Establish the central question, thesis or objective that everything else is judged against. Give it its own slide when the budget allows.
 
 **Content:** The question, stated precisely, plus an optional one- or two-sentence contribution statement.
 
@@ -80,7 +80,7 @@ Use one typeface throughout (default Arial) and keep at least 0.5" clear at ever
 
 **Content:** Design (sample, assignment or approach, follow-up) and key outcomes or variables. For qualitative work: data sources, analytical approach, evidence standards. Use 1–2 slides and move other detail to the appendix.
 
-**Layout:** Two equal columns (about 4.2" each), each with a section header and up to three bullets. Point to the appendix in the bottom line.
+**Layout:** Two equal columns (about 4.2" each), each with a section header and up to three bullets. Point to an appendix slide in the bottom line only if that slide exists.
 
 **Example title:** "Regression discontinuity exploits a sharp household income threshold for program eligibility"
 
@@ -90,11 +90,11 @@ Use one typeface throughout (default Arial) and keep at least 0.5" clear at ever
 
 **Purpose:** Present one finding, make it impossible to miss.
 
-**Content:** One exhibit, a callout on the key data point, up to three interpretive bullets (effect, variation, precision) and the source.
+**Content:** One exhibit (or the finding in text if no usable figure or data exists), a callout on the key data point, up to three interpretive bullets (effect, variation, precision) and the source.
 
 **Layout:** Exhibit on the left (about 5.4" wide), interpretation on the right (about 3.3"). Put the callout on the exhibit, next to the data it describes and not covering it.
 
-**Chart style:** One color for ordinary data, with the accent or highlight on the focal value. Label values directly, keep gridlines faint, name the axes with units, and drop the legend when there is one series.
+**Chart style:** One color for ordinary data, with the accent or highlight on the focal value. Label values directly with their units, or name the axes with units. Keep gridlines faint, and drop the legend when there is one series.
 
 **Example title:** "Treated children earn 18% more at age 35, with the largest effect in the bottom income quartile"
 
@@ -124,7 +124,7 @@ Use one typeface throughout (default Arial) and keep at least 0.5" clear at ever
 
 Do not follow it with "Thank You" or a blank slide. References and appendix slides come after it in the file; open them during Q&A only when a question calls for one.
 
-**Content:** Numbered takeaways, so people can refer to them in questions, each with a bold lead-in. Add contact details and a link or QR code.
+**Content:** Numbered takeaways, so people can refer to them in questions, each with a bold lead-in. Add contact details and a link or QR code only if they were supplied.
 
 **Layout:** Dark background matching the title slide. Small "Conclusions" label at the top, takeaways at 20–21 pt in the middle, contact line at the bottom left, optional QR code (about 0.9") at the bottom right.
 
@@ -144,17 +144,17 @@ Do not follow it with "Thank You" or a blank slide. References and appendix slid
 
 **Purpose:** Show the current section on every content slide. Useful for talks over 15 minutes.
 
-**Layout:** A pale strip across the top (about 0.28" high) with the section names evenly spaced at 10 pt. The current section is bold, accent-colored and underlined; the others are muted. Move all other content down by the height of the strip.
+**Layout:** A pale strip across the top (about 0.28" high) with the section names evenly spaced at 10 pt. The current section is bold, accent-colored and underlined; the others are muted. Move the title and the top of the content area down by the height of the strip, and make the content area shorter by the same amount. Keep the citation line where it is. Render the slide to confirm nothing overlaps.
 
 ---
 
 ## 10. References Slide
 
-**Purpose:** Complete citations for all sources cited in the deck. Required.
+**Purpose:** Complete citations for all sources cited in the deck.
 
 **Content:** Every source cited in the deck and no others, in one consistent style. Verify each entry against the source itself; never invent or guess one.
 
-**Layout:** "References" as the title (the one content slide that does not need an action title). Entries at 13 pt with space between them. Continue on a second slide rather than shrinking the text.
+**Layout:** "References" as the title (a plain heading; no action title needed). Entries at 13 pt with space between them. Continue on a second slide rather than shrinking the text.
 
 ---
 
@@ -168,20 +168,4 @@ Do not follow it with "Thank You" or a blank slide. References and appendix slid
 
 ---
 
-## Quick Checks Before Delivery
-
-```
-□ Title slide: full title as statement/question, author, affiliation, venue, date
-□ Every content slide: action title (complete sentence, states takeaway)
-□ Ghost deck test: titles alone tell the complete argument
-□ Results slides: one exhibit each, key finding annotated on the chart
-□ Every borrowed figure/data point: in-slide citation
-□ References slide: complete, consistently formatted, checked against the sources
-□ Conclusions slide: last slide presented, stays on screen during Q&A
-□ Contact info / QR code on the conclusions slide
-□ Body text ≥ 20 pt throughout
-□ No slide has > ~40 words of body text
-□ Appendix slides labeled, with pre-built Q&A answers
-□ No sample text or numbers left over from this guide
-□ Deck runs 1–2 minutes under the time limit when practiced aloud
-```
+Before delivery, run the checks in [SKILL.md](SKILL.md), Step 4.

@@ -2,7 +2,9 @@
 
 Sample code for the slide types in [slide_patterns.md](slide_patterns.md). Use it only when building a new deck with [PptxGenJS](https://github.com/gitbrent/PptxGenJS) (`npm install pptxgenjs`). With any other tool, follow `slide_patterns.md` and ignore this file.
 
-The text, numbers and references in the samples are made-up placeholders. Never carry them into a real deck. If a template is supplied, its fonts, colors and layouts replace the values below.
+**Do not use PptxGenJS when a template is supplied.** It only creates new files and cannot open an existing `.pptx`, so the template's masters and layouts would be lost. Use a tool that can edit `.pptx` files.
+
+The text, numbers and references in the samples are made-up placeholders. Never carry them into a real deck.
 
 Coordinates are in inches for `LAYOUT_16x9` (10 × 5.625).
 
@@ -13,11 +15,13 @@ const pptxgen = require("pptxgenjs");
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
 
-// For each slide:
-// const slide = pres.addSlide();
-
-// At the end:
-// await pres.writeFile({ fileName: "deck.pptx" });
+// 1. Add the COLORS, FONTS and MARGIN constants from Global Defaults.
+// 2. Put each slide's code in its own block: { const slide = pres.addSlide(); ... }
+// 3. Save the file last:
+pres.writeFile({ fileName: "deck.pptx" }).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
 ```
 
 ## Global Defaults
@@ -70,12 +74,6 @@ slide.addText("Jane Smith¹  ·  John Doe²\n¹ University of X   ² Laboratory 
   fontSize: 15, fontFace: FONTS.face, color: "CADCFC",
   align: "left"
 });
-
-// Thin accent rule above author block
-slide.addShape(pres.shapes.RECTANGLE, {
-  x: 0.7, y: 3.6, w: 2.0, h: 0.04,
-  fill: { color: COLORS.accent }, line: { color: COLORS.accent }
-});
 ```
 
 ## 2. Motivation / Context Slide
@@ -118,7 +116,7 @@ slide.addText("This paper asks: do early childhood effects persist to age 35, an
 });
 
 // Research question in a prominent callout box
-slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+slide.addShape(pres.ShapeType.roundRect, {
   x: 1.5, y: 1.4, w: 7.0, h: 1.6,
   fill: { color: "EBF3FA" }, line: { color: COLORS.accent, pt: 1.5 }, rectRadius: 0.1
 });
@@ -203,9 +201,9 @@ slide.addText("Treated children earn 18% more at age 35 — effect is largest in
   fontSize: FONTS.title, fontFace: FONTS.face, color: COLORS.primary, bold: true, valign: "top"
 });
 
-// FIGURE (left side) — rebuilt from paper, not copy-pasted
+// FIGURE (left side) — rebuild only from the underlying data; otherwise reuse a legible original
 // Replace with actual chart or image
-slide.addChart(pres.charts.BAR, [{
+slide.addChart(pres.ChartType.bar, [{
   name: "Treatment effect (%)",
   labels: ["Q1 (lowest)", "Q2", "Q3", "Q4 (highest)"],
   values: [28, 22, 15, 8]
@@ -215,28 +213,28 @@ slide.addChart(pres.charts.BAR, [{
   chartColors: [COLORS.accent],
   chartArea: { fill: { color: COLORS.bg } },
   catAxisLabelColor: COLORS.muted,
-  valAxisLabelColor: COLORS.muted,
-  valGridLine: { color: "E2E8F0", size: 0.5 },
+  valGridLine: { style: "none" },
   catGridLine: { style: "none" },
   showValue: true,
   dataLabelColor: "1E293B",
   showLegend: false,
-  valAxisTitle: "Earnings effect (%)",
+  valAxisHidden: true,
+  valAxisMinVal: 0,
   valAxisMaxVal: 30,
-  showValAxisTitle: true,
-  valAxisTitleColor: COLORS.muted,
-  valAxisTitleFontSize: 12,
+  dataLabelFormatCode: '0"%"',
+  catAxisLabelFontSize: FONTS.label,
+  dataLabelFontSize: FONTS.label,
 });
 
 // KEY FINDING ANNOTATION — tell the audience exactly what to see
 // (In practice, add a call-out arrow/box over the chart image or use addText overlay)
-slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-  x: 2.1, y: 1.3, w: 1.7, h: 0.45,
+slide.addShape(pres.ShapeType.roundRect, {
+  x: 2.1, y: 1.3, w: 2.1, h: 0.45,
   fill: { color: COLORS.highlight }, line: { color: "E6C800", pt: 1 }, rectRadius: 0.06
 });
-slide.addText("← 28% for Q1", {
-  x: 2.1, y: 1.3, w: 1.7, h: 0.45,
-  fontSize: 14, fontFace: FONTS.face, color: "7A5200", bold: true, align: "center", valign: "middle"
+slide.addText("← Largest: Q1", {
+  x: 2.1, y: 1.3, w: 2.1, h: 0.45,
+  fontSize: FONTS.label, fontFace: FONTS.face, color: "7A5200", bold: true, align: "center", valign: "middle"
 });
 
 // INTERPRETIVE TEXT (right side)
@@ -371,7 +369,7 @@ const barY = 0.0;
 const barH = 0.28;
 
 // Background bar
-slide.addShape(pres.shapes.RECTANGLE, {
+slide.addShape(pres.ShapeType.rect, {
   x: 0, y: barY, w: 10, h: barH,
   fill: { color: "F0F4F8" }, line: { color: "F0F4F8" }
 });
@@ -389,15 +387,15 @@ sections.forEach((section, i) => {
   });
   // Active section underline
   if (isActive) {
-    slide.addShape(pres.shapes.RECTANGLE, {
+    slide.addShape(pres.ShapeType.rect, {
       x: i * sectionW + sectionW * 0.1, y: barY + barH - 0.04, w: sectionW * 0.8, h: 0.04,
       fill: { color: COLORS.accent }
     });
   }
 });
 
-// Shift all other content down by barH to avoid collision
-// (adjust y coordinates in the rest of the slide by +barH)
+// Move the title and the top of the content down by barH, and make the content barH shorter.
+// Keep the citation line where it is, so it stays inside the slide.
 ```
 
 ## 10. References Slide
@@ -434,7 +432,7 @@ slide.addText(refItems, {
 // Appendix label — muted to distinguish from main deck
 slide.addText("Appendix B — Robustness Checks", {
   x: MARGIN, y: 0.15, w: 9.0, h: 0.4,
-  fontSize: 14, fontFace: FONTS.face, color: COLORS.muted, bold: false, italics: true
+  fontSize: 14, fontFace: FONTS.face, color: COLORS.muted, bold: false, italic: true
 });
 
 // Action title (still required — appendix slides also use action titles)

@@ -3,7 +3,7 @@
 ## 1. Argument Structure
 
 ### Lead with the research question
-State the central question or claim explicitly — in slides 2 or 3 at the latest. The audience needs it to evaluate everything that follows. Do not bury it.
+State the central question or claim explicitly and early, usually by slide 3 or 4. The audience needs it to evaluate everything that follows. Do not bury it.
 
 ### Use a proven narrative spine
 Choose one and apply it consistently:
@@ -21,7 +21,7 @@ Choose one and apply it consistently:
 - Useful for grant panels, advisory boards, and short talks where the audience may not stay for the full argument
 
 ### One argument per presentation
-Researchers frequently try to present the whole paper. Resist this. Choose the claim that can be made convincingly in the available time. Everything else belongs in the appendix.
+Researchers frequently try to present the whole paper. Resist this. Choose the claim that can be made convincingly in the available time. Cut the rest, or move it to an appendix if the slide budget allows.
 
 ### Each slide has one job
 Every slide should have a single, clearly defined role in the argument. If a slide is doing two things, split it.
@@ -33,7 +33,7 @@ After outlining, read slide titles in order. Each should make the next one feel 
 
 ## 2. Action Titles
 
-The most important formatting rule. Every content slide title must be a complete sentence stating the takeaway — the "so what" — not a topic label.
+The most important formatting rule. Every argument slide title must be a complete sentence stating the takeaway — the "so what" — not a topic label. Title, research question, divider, conclusions and references slides may use a plain heading.
 
 | Instead of (topic label) | Use (action title) |
 |--------------------------|-------------------|
@@ -53,11 +53,11 @@ The most important formatting rule. Every content slide title must be a complete
 
 ## 3. Exhibit Discipline
 
-### One exhibit per slide
+### At most one exhibit per slide
 One chart, table, diagram, equation block, or map per slide. If you need two charts to make a point, consider whether they are really one comparison (which can be combined) or two separate points (which need two slides).
 
-### Every exhibit must earn its place
-The exhibit must directly support the action title. Test: cover the exhibit and read the title — does the title still make sense without it? If yes, the exhibit isn't necessary. Cover the title and look at the exhibit — is the takeaway obvious? If not, you need a stronger annotation or a clearer action title.
+### Every exhibit must support its claim
+Read the title alone: the takeaway should be clear. Then look at the exhibit: it should give the evidence the audience needs to judge that takeaway. Remove an exhibit that adds no relevant evidence. If the link to the title is not obvious, strengthen the annotation.
 
 ### Annotate the key finding on the chart
 Do not make the audience search. Mark the key data point, bar, line, or cell with:
@@ -77,8 +77,8 @@ Place figures on the **left side** of the slide. Interpretive bullets or discuss
 ### Prefer graphs over tables for results
 Tables require more cognitive load to parse quickly under time pressure. Use a graph when showing a trend, comparison, or distribution. Reserve tables for precise numerical comparisons where the exact values matter.
 
-### Rebuild figures from your paper
-Do not copy figures directly from a PDF. Paper figures are typically too small, use print-resolution fonts, and have captions that will not render well on screen. Rebuild them at presentation resolution with larger fonts (≥ 16 pt for axis labels).
+### Adapt figures for projection
+Paper figures are often too small to read on screen. Rebuild one with larger fonts (≥ 16 pt for axis labels) only when you have the underlying data, and keep its values, scales, units and uncertainty. Never estimate data points by eye. Without the data, reuse the original figure if it is legible; if not, state the supported finding in text.
 
 ### Don't include exhibits you won't discuss
 If you include it, discuss it. If you won't have time to discuss it, move it to the appendix.
@@ -95,8 +95,10 @@ Each bullet should contain one idea. Three to five bullets per slide is typical.
 
 ### Telegraphic language is acceptable
 Omit articles and filler phrases where meaning is preserved.
-- Instead of: "Our study found that the intervention reduced costs significantly."
-- Use: "Intervention reduced costs by 23% (p < 0.01)"
+- Instead of: "Our study found that the intervention reduced costs by 23%."
+- Use: "Intervention reduced costs by 23%"
+
+Shortening must not add or change facts.
 
 ### Body font: 20 pt minimum
 This is a floor, not a target. If text must be smaller than 20 pt to fit on the slide, remove content until it fits at 20 pt.
@@ -122,16 +124,16 @@ Introduce sources verbally before the citation appears: "Smith and colleagues fo
 ### Figures from published sources
 - Attribution caption directly beneath the figure (e.g., "Source: Jones et al., 2021, Fig. 3")
 - Full reference on the References slide
-- Note: reproducing a figure from a published paper may require publisher permission. For conference presentation, this is typically covered by fair use; check if in doubt.
+- Attribution alone is not permission to reproduce a figure. Check its license and any publisher or institution rules. If reuse rights are unclear, flag it to the user.
 
 ### References slide
-The last slide before the appendix must be a References slide listing complete citations for every source cited in the deck. Format consistently with your field's conventions.
+A References slide comes after Conclusions and before any appendix, listing complete citations for every source cited in the deck. Format consistently with your field's conventions.
 
 ---
 
 ## 6. Deck Architecture
 
-Required slides for a complete academic presentation, in order:
+Suggested structure for an empirical research talk, in order. For other kinds of work, use the sections in SKILL.md, Step 1. Merge or drop sections to fit the assignment, template and slide budget.
 
 ### Title slide
 - Full presentation title (framed as a statement or question — not just a topic)
@@ -146,7 +148,7 @@ Required slides for a complete academic presentation, in order:
 
 ### Research Question or Hypothesis (1 slide)
 - State it explicitly and precisely
-- This slide must exist. Do not embed the research question in a motivation slide; give it its own slide so the audience can orient
+- Give it its own slide when the budget allows, so the audience can orient
 
 ### Methods (1–2 slides)
 - Cover only what the audience needs to evaluate your findings
@@ -155,7 +157,7 @@ Required slides for a complete academic presentation, in order:
 - For qualitative work: data sources, analytical approach, evidence standards
 
 ### Results (as many slides as needed, one finding per slide)
-- One exhibit per slide
+- One exhibit per slide when suitable evidence exists; otherwise state the supported finding in text
 - Action title states the finding
 - Key result annotated directly on the chart/table
 
@@ -166,10 +168,10 @@ Required slides for a complete academic presentation, in order:
 
 ### Conclusions (1 slide)
 - 2–4 bullet points restating the key takeaways
-- **This slide stays on screen during Q&A. It is the last slide the audience sees.**
+- **This slide stays on screen during Q&A. It is the last slide presented.**
 - Do NOT follow it with "Thank You" or a blank slide
 
-### Contact / Next Steps (on conclusions slide or a final standalone slide)
+### Contact / Next Steps (optional, on the conclusions slide)
 - Email address or affiliation URL
 - QR code or shortened URL linking to slides, preprint, or working paper
 - "Work in progress — feedback welcome" if appropriate
@@ -203,7 +205,7 @@ Identify in advance which slides to skip if time is running short. Mark them wit
 
 ### Q&A preparation
 - Anticipate the 3–5 most likely questions
-- Pre-build appendix slides for each
+- Prepare an answer to each; add an appendix slide for it if the slide budget allows
 - Common questions: "Why not use X method?", "How does this compare to Y?", "What about the endogeneity concern?", "Is the sample representative?"
 
 ### End on the conclusions slide
@@ -241,5 +243,5 @@ When you say "I'll stop there," the conclusions slide should already be on scree
 | Slides you won't discuss | Move to appendix if you won't have time |
 | Going over time | Rehearse under time; know what to cut |
 | Ending on "Thank You" | End on conclusions slide; it stays up during Q&A |
-| Burying the research question | State it explicitly, on its own slide, in slides 2–3 |
+| Burying the research question | State it explicitly and early, on its own slide if possible |
 | No references slide | Always include one |

@@ -1,6 +1,12 @@
 ---
 name: academic-pptx
-description: "Use this skill whenever the user wants to create or improve a presentation for an academic context — conference papers, seminar talks, thesis defenses, grant briefings, lab meetings, invited lectures, or any presentation where the audience will evaluate reasoning and evidence. Triggers include: 'conference talk', 'seminar slides', 'thesis defense', 'research presentation', 'academic deck', 'academic presentation'. Also triggers when the user asks to 'make slides' in combination with academic content (e.g., 'make slides for my paper on X', 'create a presentation for my dissertation defense', 'build a deck for my grant proposal'). This skill governs CONTENT and STRUCTURE decisions. It works with any .pptx tool; use the one the project or user specifies to create or edit the file."
+description: >-
+  Plan, create, edit or review academic presentations from papers, research
+  reports, assignments or existing decks: seminar slides, conference talks,
+  thesis defenses, lectures, lab meetings, research briefings and grant
+  presentations. Covers argument structure, evidence, citations, slide
+  budget, template use and quality checks. Use it even when the user only
+  says "make slides" if the content is academic. Works with any .pptx tool.
 license: MIT
 ---
 
@@ -36,6 +42,15 @@ When editing an existing deck, change only what was asked. Suggest other improve
 
 ---
 
+## Before Planning: Inspect the Inputs
+
+1. Read the source material and the assignment or venue requirements. Note the slide count, language, audience, duration, required sections and file name.
+2. If a template or existing deck is supplied, inspect it before outlining: slide size, masters, layouts, placeholders, fonts, colors and any example slides. Plan each slide around a layout it actually has.
+3. Check that your tool can open the template and keep its masters and layouts. Some tools only create new files. If yours cannot, use one that can, or explain the limitation before going further.
+4. Work on a copy of the template. Do not recreate its look from scratch unless the user agrees.
+
+---
+
 ## Step 1: Identify Presentation Type
 
 Before planning a single slide, determine which mode applies.
@@ -46,7 +61,17 @@ Use for: conference papers, seminar talks, thesis defenses, dissertation chapter
 
 **Priority order: argument structure → data → layout → aesthetics.**
 
-Follow [content_guidelines.md](content_guidelines.md) in full.
+Read [content_guidelines.md](content_guidelines.md), then shape the deck to the kind of work it presents:
+
+| Source | Typical sections |
+|--------|------------------|
+| Empirical study | Question, design, findings, limitations |
+| Literature review | Scope, selection of sources, themes, disagreements, gaps, synthesis |
+| Theory or concept | Problem, definitions, assumptions, reasoning, objections, implications |
+| Humanities or interpretive | Thesis, context, primary evidence, interpretation, competing readings |
+| Design or project | Problem, requirements, approach, result, evaluation, limitations |
+
+Do not force methods, hypotheses or numerical results into a deck whose source has none.
 
 ### Visual / Narrative
 
@@ -62,7 +87,23 @@ Default to **Structured Argument**. If the user mentions a paper, a study, a dat
 
 ## Step 2: Plan the Deck Before Creating Any Slides
 
-Produce a slide-by-slide outline (title, action title, exhibit type) and confirm with the user if the deck is more than 10 slides or if the content is complex. Do not start building until the outline is agreed.
+### Slide budget
+
+Treat a requested slide count as the total number of slides in the file, including title, references, dividers and appendix, unless the user or assignment says otherwise. Allocate slides before drafting. If the budget is tight, combine sections; add appendix slides only when there is room.
+
+Example for a ten-slide empirical seminar: title, motivation, research question, methods, three results slides, discussion and limitations, conclusions, references.
+
+### Ground every slide in the source
+
+- For each content slide, note the passage, table, figure or dataset that supports it.
+- Keep numbers, units, uncertainty and limitations as the source states them. Do not turn an association into a cause.
+- Never invent results, citations, author details, contact details or links. If something essential is missing, say so and leave the claim out, or ask for the material.
+
+### Outline
+
+Write a slide-by-slide outline first: purpose, title, supporting evidence and layout.
+
+If the request is to create or edit a deck, then build it without waiting for approval, unless the user asked to approve the outline. If the request is only to plan or review, deliver that and leave the files alone. Ask one focused question only when missing or conflicting information would materially change the result.
 
 Use the ghost deck test during planning: read only the proposed action titles in sequence. They must tell the complete argument. If they don't, fix the outline before building.
 
@@ -75,8 +116,8 @@ Academic presentations use **communication-first design**. Use these defaults wh
 ### Color
 
 - White background for all content slides.
-- One sans-serif font throughout (Arial, Calibri, or Helvetica — confirm with user or match their institution's template if provided).
-- Maximum three colors: one primary, one accent, one for emphasis or alerts. Default: dark navy primary (`1F4E79`), mid-blue accent (`2E75B6`), white or off-white background.
+- One sans-serif font throughout (Arial, Calibri or Helvetica).
+- One primary color and one accent, plus neutrals for background, body text and citations. Add one highlight color only to mark a key finding. Default: dark navy primary (`1F4E79`), mid-blue accent (`2E75B6`), white background.
 - No decorative color gradients, no themed color palettes unless the user explicitly requests them.
 - Use color to **direct attention** — highlight the key finding on a chart, mark a callout box — not for decoration.
 
@@ -94,11 +135,11 @@ Single font face. Use size and weight for hierarchy — never multiple typefaces
 
 ### Layout
 
-- Left-align all body text. Center only slide titles and axis labels.
-- Consistent grid: all text boxes and figures align to the same margins (minimum 0.5" from slide edges).
+- Left-align titles and body text. Center only axis labels and short callouts.
+- Consistent grid: all text boxes and figures align to the same margins (at least 0.5" from the left and right edges, 0.2" from the top and bottom).
 - For result slides: figure on the left, interpretive bullets on the right. This matches natural left-to-right reading.
 - White space is a signal of analytical clarity — do not fill every inch.
-- 16:9 widescreen is the default. Confirm with the user if they know the venue's aspect ratio.
+- Use the venue's aspect ratio if known, otherwise 16:9.
 
 ### Avoid (Academic-Specific)
 
@@ -124,27 +165,32 @@ If you cannot render or view the slides, say so and tell the user which checks w
 
 ```
 Academic QA checklist:
-□ Every content slide has an action title (complete sentence stating the takeaway)
-□ Ghost deck test passes (action titles alone tell the full argument)
-□ One exhibit per results slide; each exhibit has a "so what" annotation
-□ Every borrowed figure or data point has an in-slide citation
-□ A References slide exists, after Conclusions and before any appendix
+□ Slide count, section order, language and file name match the requirements
+□ Template masters, layouts, fonts and colors are intact
+□ Every number, quote and citation matches the source
+□ No sample or placeholder text is left
+□ Every argument slide has an action title (complete sentence stating the takeaway)
+□ Ghost deck test passes (action titles alone tell the argument)
+□ The research question or thesis appears early
+□ One finding per results slide, with at most one exhibit and the key finding marked on it
+□ Every borrowed figure or data point is cited on its slide
+□ References come after Conclusions in the file, complete and in one style
 □ Conclusions is the last slide presented (not "Thank You" or a blank)
-□ Contact information and/or QR code/link on the Conclusions slide
-□ Font sizes are readable from the back of a room (≥ 20 pt body text)
-□ No decorative elements that don't carry content
-□ Section dividers or breadcrumb bar present for decks > 15 slides
+□ Contact details and links appear only if supplied by the user or source
+□ Body text is at least 20 pt and about 40 words or fewer per slide
+□ No decorative elements; navigation aids only in decks over 15 slides
+□ Planned timing fits the slot (say it is an estimate; only a person can rehearse it)
 ```
 
 ---
 
 ## Key Principles (Summary)
 
-**Action titles, not topic labels.** Every slide title is a complete sentence stating the takeaway. Reading titles alone should tell the whole argument (ghost deck test).
+**Action titles, not topic labels.** Every argument slide has a title that is a complete sentence stating the takeaway. Title, research question, divider, conclusions and references slides may use a plain heading. Reading titles alone should tell the whole argument (ghost deck test).
 
-**One argument, made well.** Don't present your whole paper. Pick the claim that can be made convincingly in the allotted time. Everything else goes in the appendix.
+**One argument, made well.** Don't present your whole paper. Pick the claim that can be made convincingly in the allotted time. Cut the rest, or move it to an appendix if the slide budget allows.
 
-**One insight per slide.** One exhibit per results slide. Highlight the key finding directly on the chart — don't make the audience hunt for it.
+**One insight per slide.** Use one exhibit per results slide when suitable evidence exists; otherwise state the supported finding in text. Highlight the key finding directly on the chart — don't make the audience hunt for it.
 
 **Slides support speech; they don't replace it.** Body text is for orientation, not information transfer. The presenter carries the argument; the slide carries the evidence.
 
@@ -160,7 +206,8 @@ No specific tool is required. You need a way to do each of these:
 
 | Need | Examples |
 |------|----------|
-| Create or edit .pptx | The project's own tool, PptxGenJS, python-pptx |
+| Edit a .pptx or build from a template | The project's own tool, python-pptx |
+| Create a new .pptx | Any of the above, PptxGenJS (new files only) |
 | Extract text | `markitdown`, python-pptx |
 | Convert to PDF | LibreOffice (`soffice`), PowerPoint, Keynote |
 | Turn PDF pages into images | Poppler (`pdftoppm`) |
